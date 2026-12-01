@@ -30,13 +30,33 @@
                 }
                 console.log("Random kártyák: " + rnd_array);
                 console.log("Első szám: " + elso + "\nMásodik szám: " + masodik + "\nHány darab pár: " + par_db);
+
+                let sorrend_set = new Set();
+                while (sorrend_set.size < par_db * 2)
+                {
+                    sorrend_set.add(Math.floor(Math.random() * (par_db * 2 - 1 + 1)) + 1);
+                }
+                console.log(sorrend_set);
+
+                let kartyak_sorrendben = new Array();
+                for (let i = 0; i < sorrend_set.size; i++)
+                {
+                    if (i >= rnd_array.length)
+                    {
+                        kartyak_sorrendben.push('<img src="cards-small/' + rnd_array[i - par_db] + '.png"');
+                    }
+                    else kartyak_sorrendben.push('<img src="cards-small/' + rnd_array[i] + '.png"');
+                }
+                console.log(kartyak_sorrendben);
+
                 let tabla= "";
                 for (i = 0; i < elso; i++)
                 {
-                    tabla += "<tr>"
+                    tabla += "<tr>";
                     for (j = 0; j < masodik; j++)
                     {
-                        tabla += "<td>a</td>"
+                        tabla += "<td>a";
+                        tabla += "</td>";
                     }
                     tabla += "</tr>"
                 }
