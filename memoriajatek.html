@@ -30,7 +30,8 @@
                 }
                 console.log("Random kártyák: " + rnd_array);
                 console.log("Első szám: " + elso + "\nMásodik szám: " + masodik + "\nHány darab pár: " + par_db);
-
+                let randomizalt_pakli = [...rnd_array,...rnd_array];
+                console.log(randomizalt_pakli);
                 let sorrend_set = new Set();
                 while (sorrend_set.size < par_db * 2)
                 {
@@ -38,16 +39,16 @@
                 }
                 console.log(sorrend_set);
 
-                let kartyak_sorrendben = new Array();
+                let pakli_sorrend = new Array();
+                let flasjdlfjlasd = [...sorrend_set]
+                let pakli_img_sorrend = new Array()
                 for (let i = 0; i < sorrend_set.size; i++)
                 {
-                    if (i >= rnd_array.length)
-                    {
-                        kartyak_sorrendben.push('<img src="cards-small/' + rnd_array[i - par_db] + '.png"');
-                    }
-                    else kartyak_sorrendben.push('<img src="cards-small/' + rnd_array[i] + '.png"');
+                    pakli_sorrend.push(randomizalt_pakli[flasjdlfjlasd[i]]);
+                    pakli_img_sorrend.push('<img src="cards-small/' + pakli_sorrend[i] + '.png"');
                 }
-                console.log(kartyak_sorrendben);
+                console.log(pakli_sorrend);
+                console.log(pakli_img_sorrend);
 
                 let tabla= "";
                 for (i = 0; i < elso; i++)
