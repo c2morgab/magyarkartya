@@ -15,6 +15,11 @@
     </form>
     <p>Idő: <span id="ido">0</span> mp és kattintások: <span id="katt">0</span></p>
     <table id="tablazat"></table>
+    <div id="vege" hidden>
+        <p id="eredmeny"></p>
+        <input type="text" id="nev" placeholder="Neved">
+        <button onclick="mentes()">Mentés</button>
+    </div>
     <script>
         let par_db = 0;
         let zar = false;
@@ -97,6 +102,7 @@
                 document.getElementById("ido").textContent = masodperc;
             }, 250)
         }
+
         function kattint(td)
         {
             if (zar || td.classList.contains("fent") || td.classList.contains("talalt")) return;
@@ -116,7 +122,8 @@
                     megtalalt++;
                     elso_kartya = null;
                     zar = false;
-                }, 500)
+                    if (megtalalt === par_db) jatekVege();
+                }, 500);
             }
             else
             {
@@ -125,8 +132,22 @@
                     masodik_kartya.classList.remove("fent");
                     elso_kartya = null;
                     zar = false;
-                }, 1000)
+                }, 1000);
             }
+        }
+
+        function jatekVege()
+        {
+            clearInterval(idozito);
+            masodperc = Math.max(1, Math.floor((Date.now() - kezdes) / 1000));
+            document.getElementById("ido").textContent = masodperc;
+            document.getElementById("eredmeny").textContent = "Idő: " + masodperc + "mp, kattintások: " + kattintas + ", pontszám: " + (masodperc * kattintas);
+            document.getElementById("vege").hidden = false;
+        }
+
+        function mentes()
+        {
+            
         }
     </script>
 </body>
