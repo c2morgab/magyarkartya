@@ -13,14 +13,23 @@
         </select>
         <input type="submit" value="Indítás">
     </form>
+    <p>Idő: <span id="ido">0</span> mp és kattintások: <span id="katt">0</span></p>
     <table id="tablazat"></table>
     <script>
+        let par_db = 0;
+        let zar = false;
+        let elso_kartya = null;
+        let megtalalt = 0;
+        let kattintas = 0;
+        let kezdes = 0;
+        let idozito = null;
+        let masodperc = 0;
         function tablazat(e)
         {
             e.preventDefault();
             let elso = parseInt(document.getElementById('elso').value);
             let masodik = elso;
-            let par_db = (elso * masodik) / 2;
+            par_db = (elso * masodik) / 2;
             let rnd_array = new Array();
             while (rnd_array.length < par_db)
             {
@@ -72,9 +81,24 @@
                 tabla += "</tr>"
             }
             document.getElementById("tablazat").innerHTML = tabla;
+
+            clearInterval(idozito);
+            zar = false;
+            elso_kartya = null;
+            kattintas = 0;
+            megtalalt = 0;
+            masodperc = 0;
+            document.getElementById("katt").textContent = 0;
+            document.getElementById("ido").textContent = 0;
+            kezdes = Date.now();
+            idozito = setInterval(function () {
+                masodperc = Math.floor((Date.now() - kezdes) / 1000);
+                document.getElementById("ido").textContent = masodperc;
+            }, 250)
         }
         function kattint(td)
-        {}
+        {
+        }
     </script>
 </body>
 </html>
