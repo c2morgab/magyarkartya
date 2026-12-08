@@ -7,62 +7,59 @@
 </head>
 <body>
     <form action="#" method="post" onsubmit="tablazat(event)">
-        <input type="number" name="elso" id="elso" min="3" max="8">
-        <input type="number" name="masodik" id="masodik" min="3" max="8">
-        <input type="submit" value="Létrehoz">
+        <select name="elso" id="elso">
+            <option value="4">4x4</option>
+            <option value="6">6x6</option>
+        </select>
+        <input type="submit" value="Indítás">
     </form>
     <table id="tablazat"></table>
     <script>
         function tablazat(e)
         {
             e.preventDefault();
-            let elso = document.getElementById('elso').value;
-            let masodik = document.getElementById('masodik').value;
-            if (elso * masodik % 2 == 0)
+            let elso = parseInt(document.getElementById('elso').value);
+            let masodik = elso;
+            let par_db = (elso * masodik) / 2;
+            let rnd_array = new Array();
+            while (rnd_array.length < par_db)
             {
-                let par_db = (elso * masodik) / 2;
-                let rnd_array = new Array();
-                while (rnd_array.length < par_db)
-                {
-                    let tmp = Math.floor(Math.random() * 32) + 1;
-                    if (rnd_array.includes(tmp)) continue;
-                    else rnd_array.push(tmp);
-                }
-                console.log("Random kártyák: " + rnd_array);
-                console.log("Első szám: " + elso + "\nMásodik szám: " + masodik + "\nHány darab pár: " + par_db);
-                let randomizalt_pakli = [...rnd_array,...rnd_array];
-                console.log(randomizalt_pakli);
-                let sorrend_set = new Set();
-                while (sorrend_set.size < par_db * 2)
-                {
-                    sorrend_set.add(Math.floor(Math.random() * (par_db * 2 - 1 + 1)) + 1);
-                }
-                console.log(sorrend_set);
-
-                let pakli_sorrend = new Array();
-                let flasjdlfjlasd = [...sorrend_set]
-                let pakli_img_sorrend = new Array()
-                for (let i = 0; i < sorrend_set.size; i++)
-                {
-                    pakli_sorrend.push(randomizalt_pakli[flasjdlfjlasd[i]]);
-                    pakli_img_sorrend.push('<img src="cards-small/' + pakli_sorrend[i] + '.png"');
-                }
-                console.log(pakli_sorrend);
-                console.log(pakli_img_sorrend);
-
-                let tabla= "";
-                for (i = 0; i < elso; i++)
-                {
-                    tabla += "<tr>";
-                    for (j = 0; j < masodik; j++)
-                    {
-                        tabla += "<td>a";
-                        tabla += "</td>";
-                    }
-                    tabla += "</tr>"
-                }
-                document.getElementById("tablazat").innerHTML = tabla
+                let tmp = Math.floor(Math.random() * 32) + 1;
+                if (rnd_array.includes(tmp)) continue;
+                else rnd_array.push(tmp);
             }
+            console.log("Random kártyák: " + rnd_array);
+            console.log("Első szám: " + elso + "\nMásodik szám: " + masodik + "\nHány darab pár: " + par_db);
+            let randomizalt_pakli = [...rnd_array,...rnd_array];
+            console.log(randomizalt_pakli);
+            let sorrend_set = new Set();
+            while (sorrend_set.size < par_db * 2)
+            {
+                sorrend_set.add(Math.floor(Math.random() * (par_db * 2 - 1 + 1)) + 1);
+            }
+            console.log(sorrend_set);
+            let pakli_sorrend = new Array();
+            let flasjdlfjlasd = [...sorrend_set]
+            let pakli_img_sorrend = new Array()
+            for (let i = 0; i < sorrend_set.size; i++)
+            {
+                pakli_sorrend.push(randomizalt_pakli[flasjdlfjlasd[i]]);
+                pakli_img_sorrend.push('<img src="cards-small/' + pakli_sorrend[i] + '.png"');
+            }
+            console.log(pakli_sorrend);
+            console.log(pakli_img_sorrend);
+            let tabla= "";
+            for (i = 0; i < elso; i++)
+            {
+                tabla += "<tr>";
+                for (j = 0; j < masodik; j++)
+                {
+                    tabla += "<td>a";
+                    tabla += "</td>";
+                }
+                tabla += "</tr>"
+            }
+            document.getElementById("tablazat").innerHTML = tabla
         }
     </script>
 </body>
