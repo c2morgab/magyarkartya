@@ -75,6 +75,7 @@
                     tabla += '<td data-ertek="';
                     tabla += pakli_sorrend[index];
                     tabla += '" onclick="kattint(this)">';
+                    tabla += '<div class="hatoldal"></div>';
                     tabla += pakli_img_sorrend[index];
                     tabla += "</td>";
                 }
@@ -98,6 +99,34 @@
         }
         function kattint(td)
         {
+            if (zar || td.classList.contains("fent") || td.classList.contains("talalt")) return;
+            td.classList.add("fent");
+            kattintas++;
+            document.getElementById("katt").textContent = kattintas;
+            
+            if (elso_kartya === null) {elso_kartya = td; return;}
+            let masodik_kartya = td;
+            let tmp = elso_kartya;
+            zar = true;
+            if (tmp.dataset.ertek === masodik_kartya.dataset.ertek)
+            {
+                setTimeout(function () {
+                    tmp.classList.add("talalt");
+                    masodik_kartya.classList.add("talalt");
+                    megtalalt++;
+                    elso_kartya = null;
+                    zar = false;
+                }, 500)
+            }
+            else
+            {
+                setTimeout(function () {
+                    tmp.classList.remove("fent");
+                    masodik_kartya.classList.remove("fent");
+                    elso_kartya = null;
+                    zar = false;
+                }, 1000)
+            }
         }
     </script>
 </body>
