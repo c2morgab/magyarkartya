@@ -4,6 +4,41 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Memóriajáték</title>
+    <style>
+    td img
+    {
+        width: 91px;
+        height: auto;
+    }
+    #tablazat:has(tr:nth-child(6)) td img
+    {
+        width: 80px;
+    }
+    td
+    {
+        cursor: pointer;
+    }
+    td:hover
+    {
+        outline: solid black 1px;
+    }
+    td img.elol
+    {
+        display: none;
+    }
+    td.fent img.elol
+    {
+        display: block;
+    }
+    td.fent img.hatoldal
+    {
+        display: none;
+    }
+    td.talalt
+    {
+        visibility: hidden;
+    }
+    </style>
 </head>
 <body>
     <form action="#" method="post" onsubmit="tablazat(event)">
@@ -20,6 +55,9 @@
         <input type="text" id="nev" placeholder="Neved">
         <button onclick="mentes()">Mentés</button>
     </div>
+    <h2>Rangsor</h2>
+    <ol id="rangsor"></ol>
+    <button onclick="rangsorTorles()">Rangsor törlése</button>
     <script>
         let par_db = 0;
         let zar = false;
@@ -65,7 +103,7 @@
             for (let i = 0; i < randomizalt_pakli.length; i++)
             {
                 pakli_sorrend.push(randomizalt_pakli[i]);
-                pakli_img_sorrend.push('<img src="cards-small/' + pakli_sorrend[i] + '.png">');
+                pakli_img_sorrend.push('<img class="elol" src="cards-small/' + pakli_sorrend[i] + '.png">');
             }
             console.log(pakli_sorrend);
             console.log(pakli_img_sorrend);
@@ -80,7 +118,7 @@
                     tabla += '<td data-ertek="';
                     tabla += pakli_sorrend[index];
                     tabla += '" onclick="kattint(this)">';
-                    tabla += '<div class="hatoldal"></div>';
+                    tabla += '<img class="hatoldal" src="cards-small/hatoldal.png">';
                     tabla += pakli_img_sorrend[index];
                     tabla += "</td>";
                 }
@@ -96,6 +134,7 @@
             masodperc = 0;
             document.getElementById("katt").textContent = 0;
             document.getElementById("ido").textContent = 0;
+            document.getElementById("vege").hidden = true;
             kezdes = Date.now();
             idozito = setInterval(function () {
                 masodperc = Math.floor((Date.now() - kezdes) / 1000);
@@ -147,7 +186,74 @@
 
         function mentes()
         {
+            let nev = document.getElementById("nev").value.trim();
+            if (nev === "")
+            {
+                alert("Nem adtál nevet :(");
+                return;
+            }
             
+            let lista = rangsorBetolt();
+            if (lista.some(function (e) { return e.nev.toLowerCase() === nev.toLowerCase(); }))
+            {
+                alert("Ez a név már szerepel a rangsorban, adj meg másikat!");
+                return;
+            }
+            lista.push(
+                {
+                    nev: nev,
+                    masodperc: masodperc,
+                    kattintas: kattintas,
+                    pont: masodperc * kattintas
+                });
+            lista.sort(function (a, b)
+            {
+                    return a.pont - b.pont;
+            });
+            lista.forEach(function (e, i)
+            {
+                e.helyezes = i + 1;
+            });
+            localStorage.setItem("memoria_rangsor", JSON.stringify(lista));
+            document.getElementById("vege").hidden = true;
+            rangsorKiir();
+        }
+
+        function rangsorBetolt()
+        {
+            try
+            {
+                return JSON.parse(localStorage.getItem("memoria_rangsor")) || [];
+            }
+            catch (err)
+            {
+                return [];
+            }
+        }
+
+        function rangsorKiir()
+        {
+            let ol = document.getElementById("rangsor");
+            ol.innerHTML = "";
+            rangsorBetolt().sort(function (a, b)
+            {
+                return b.pont - a.pont;
+            }).forEach(function (e) {
+                let li = document.createElement("li");
+                li.textContent = e.nev + " - " + e.pont + " pont (" + e.masodperc + " mp, " + e.kattintas + " kattintás)";
+                ol.appendChild(li);
+            });
+        }
+
+        rangsorKiir();
+
+        function rangsorTorles()
+        {
+            if (confirm("Biztosan törlöd a teljes rangsort?"))
+            {
+                localStorage.removeItem("memoria_rangsor");
+                rangsorKiir();
+            }
         }
     </script>
 </body>
