@@ -63,14 +63,18 @@
                 for (let j = 0; j < masodik; j++)
                 {
                     let index = i * masodik + j;
-                    tabla += "<td>";
-                    tabla += pakli_sorrend[index]
+                    tabla += '<td data-ertek="';
+                    tabla += pakli_sorrend[index];
+                    tabla += '" onclick="kattint(this)">';
+                    tabla += pakli_img_sorrend[index];
                     tabla += "</td>";
                 }
                 tabla += "</tr>"
             }
             document.getElementById("tablazat").innerHTML = tabla;
         }
+        function kattint(td)
+        {}
     </script>
 </body>
 </html>
