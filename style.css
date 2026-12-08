@@ -1,0 +1,33 @@
+    td img
+    {
+        width: 91px;
+        height: auto;
+    }
+    #tablazat:has(tr:nth-child(6)) td img
+    {
+        width: 80px;
+    }
+    td
+    {
+        cursor: pointer;
+    }
+    td:hover
+    {
+        outline: solid black 1px;
+    }
+    td img.elol
+    {
+        display: none;
+    }
+    td.fent img.elol
+    {
+        display: block;
+    }
+    td.fent img.hatoldal
+    {
+        display: none;
+    }
+    td.talalt
+    {
+        visibility: hidden;
+    }
